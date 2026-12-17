@@ -2,6 +2,10 @@
 
 A Next.js recruitment platform featuring dedicated **HR Recruiter** and **Candidate** workspaces.
 
+## Architecture
+
+<img src="./public/architecture-diagram.jpg" alt="Recruitment Management 360 Architecture" width="100%" />
+
 ## Tech Stack
 
 - **Framework:** Next.js 16 (App Router, Turbopack)
