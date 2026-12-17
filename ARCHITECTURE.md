@@ -1,5 +1,7 @@
 # Architecture Diagram
 
+## Frontend Workspace & Runtime
+
 ```mermaid
 flowchart TD
     V((Workspace user)) -->|chooses| SEL[Workspace selector<br/>app/page.tsx]
@@ -53,4 +55,29 @@ flowchart TD
     AI --> CE
     AI --> Q
     CSET & HRS --> PC
+```
+
+## Full-Stack / Backend Architecture
+
+```mermaid
+flowchart LR
+    subgraph FE[Next.js frontend]
+      PAGES[Pages and shells] --> HOOKS[React Query hooks<br/>useRecruitmentQueries]
+      HOOKS --> APIC[Typed API client]
+      PAGES --> UI[Shared UI and theme]
+    end
+
+    APIC -->|HTTPS /api/v1<br/>httpOnly cookies| API[API server<br/>NestJS]
+    APIC -.->|signed URL| S3[(S3 files)]
+
+    API --> AUTH[Auth and RBAC]
+    API --> SVC[Services<br/>jobs, candidates,<br/>applications, interviews,<br/>offers, analytics]
+    SVC --> PG[(PostgreSQL)]
+    SVC --> RD[(Redis cache and queue)]
+    SVC --> RES[Resume analysis service]
+    SVC --> AIS[Assistant service]
+    RD --> WK[Worker]
+    WK --> OS[(OpenSearch)]
+    WK --> MAIL[Email]
+    API --> OS
 ```
